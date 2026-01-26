@@ -22,7 +22,8 @@ from redis.asyncio.cluster import RedisCluster
 from redis.asyncio.connection import Connection, SSLConnection
 
 if typing.TYPE_CHECKING:
-    from fakeredis.aioredis import FakeServer
+    # FakeServer moved to fakeredis._server in fakeredis 2.29.0
+    FakeServer = typing.Any  # type: ignore
 
 
 logger: logging.Logger = logging.getLogger(__name__)
@@ -254,10 +255,12 @@ class RedisConnection:
         """Create a connection pool for a memory:// URL using fakeredis."""
         global _memory_servers
 
-        from fakeredis.aioredis import FakeConnection, FakeServer
+        from fakeredis.aioredis import FakeConnection
+        from fakeredis._server import FakeServer  # FakeServer moved in fakeredis 2.29.0
 
         # Apply Lua runtime patch on first use
-        _patch_fakeredis_lua_runtime()
+        # Disabled - API incompatibility with fakeredis 2.29.0
+        # _patch_fakeredis_lua_runtime()
 
         # Fast path: server already exists
         server = _memory_servers.get(self.url)
