@@ -1,0 +1,7 @@
+@Library('jenkins-pipeline-tools') _
+
+debianBuildPipeline {
+    packageName = 'python3-pydocket'
+    distribution = 'trixie'
+    buildDeps = true
+}
