@@ -80,7 +80,7 @@ jobs:
       # Clean up any stale github-pages artifacts from previous attempts
       # See: https://github.com/actions/upload-pages-artifact/issues/97
       - name: Delete stale Pages artifacts
-        uses: geekyeggo/delete-artifact@v5
+        uses: geekyeggo/delete-artifact@v6
         with:
           name: github-pages
           failOnError: false
